@@ -1,0 +1,278 @@
+:root {
+  /* ===== Premium Black & Gold Palette ===== */
+  --bg-main: #050505; /* 완전한 리얼 블랙 */
+  
+  /* Gold Accents (샴페인 골드) */
+  --gold-primary: #D4AF37; 
+  --gold-light: #F3E5AB;
+  --gold-dim: rgba(212, 175, 55, 0.3);
+  
+  /* Text Colors */
+  --text-primary: #FFFFFF;
+  --text-secondary: #A1A1AA;
+  
+  /* Button Gradients */
+  --btn-gradient-start: #27272A;
+  --btn-gradient-end: #18181B;
+  
+  /* Status Colors */
+  --success-color: #10B981;
+  --processing-color: #3B82F6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  min-height: 380px; /* 높이를 넉넉하게 확보 */
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 16px; /* 팝업 윈도우 테두리와의 간격 */
+}
+
+/* 배경 텍스처 (고급스러운 노이즈) */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.07'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  
+  /* 둥근 모서리 */
+  border-radius: 24px;
+  
+  /* [수정] 골드 테두리 및 광원 효과 */
+  background: rgba(20, 20, 23, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  
+  /* 테두리: 은은한 샴페인 골드 */
+  border: 1px solid var(--gold-dim);
+  
+  /* 그림자: 골드 빛 번짐 효과 (Glow) */
+  box-shadow: 
+    0 0 0 1px rgba(0,0,0,0.5), /* 내부 얇은 블랙 라인 */
+    0 10px 40px -10px rgba(0, 0, 0, 0.9), /* 깊은 그림자 */
+    0 0 20px rgba(212, 175, 55, 0.15); /* 골드 글로우 */
+}
+
+/* ===== HEADER ===== */
+.header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.brand-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  
+  /* 골드 뱃지 스타일 */
+  color: #000000;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 100%);
+  padding: 5px 12px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+}
+
+.main-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  
+  /* [수정] 텍스트 잘림 해결 핵심 */
+  line-height: 1.4; /* 줄 간격을 1.4배로 늘림 */
+  padding: 8px 0; /* 위아래 여백을 줘서 g, j 등이 안 잘리게 함 */
+  margin: -5px 0; /* 패딩으로 늘어난 공간만큼 마진으로 보정 */
+  
+  /* 메탈릭 실버 텍스트 */
+  background: linear-gradient(to bottom, #FFFFFF 20%, #9CA3AF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 4px rgba(0,0,0,0.5));
+}
+
+.sub-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* ===== ACTION AREA (BUTTON) ===== */
+.action-area {
+  margin: 32px 0;
+  width: 100%;
+  perspective: 1000px;
+}
+
+.capture-btn {
+  position: relative;
+  width: 100%;
+  height: 54px; /* 높이 적절하게 조정 */
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-family: inherit;
+  
+  /* 다크 메탈 버튼 배경 */
+  background: linear-gradient(180deg, var(--btn-gradient-start) 0%, var(--btn-gradient-end) 100%);
+  
+  /* 골드 하이라이트 테두리 */
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 10px 20px -5px rgba(0, 0, 0, 0.8);
+    
+  transition: all 0.2s cubic-bezier(0.3, 0.7, 0.4, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  z-index: 2;
+}
+
+/* 버튼 호버 시: 골드 빛이 살짝 감돔 */
+.capture-btn:hover {
+  transform: translateY(-2px);
+  border: 1px solid var(--gold-dim); /* 호버 시 골드 테두리 */
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    0 15px 30px -5px rgba(0, 0, 0, 0.9),
+    0 0 15px rgba(212, 175, 55, 0.1); /* 골드 글로우 */
+}
+
+.capture-btn:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+  background: #000;
+}
+
+/* 로딩 애니메이션 */
+.capture-btn.loading .btn-content { opacity: 0; transform: scale(0.9); }
+
+.loader {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--gold-primary); /* 로딩도 골드 컬러 */
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.capture-btn.loading .loader { opacity: 1; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== FOOTER (STATUS) ===== */
+.footer {
+  display: flex;
+  justify-content: center;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+/* ===== STATUS INDICATOR ===== */
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--text-secondary);
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.status-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Status States */
+.status-indicator.ready .status-dot {
+  background-color: var(--gold-primary);
+  box-shadow: 0 0 8px var(--gold-primary);
+}
+
+.status-indicator.processing .status-dot {
+  background-color: var(--processing-color);
+  box-shadow: 0 0 8px var(--processing-color);
+  animation: pulse 1.5s infinite;
+}
+
+.status-indicator.processing .status-text {
+  color: var(--text-primary);
+}
+
+.status-indicator.success .status-dot {
+  background-color: var(--success-color);
+  box-shadow: 0 0 8px var(--success-color);
+}
+
+.status-indicator.success .status-text {
+  color: var(--success-color);
+}
+
+.status-indicator.error .status-dot {
+  background-color: #EF4444;
+  box-shadow: 0 0 8px #EF4444;
+}
+
+.status-indicator.error .status-text {
+  color: #EF4444;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}

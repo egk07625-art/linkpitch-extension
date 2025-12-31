@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "LinkPitch Capturer",
+  "version": "1.2.1",
+  "description": "유저 정보를 기억하여 어떤 페이지에서도 분석 리포트를 전송합니다.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://n8n.linkpitch.co.kr/*",
+    "https://*.linkpitch.co.kr/*",
+    "https://*.clerk.accounts.dev/*",
+    "http://localhost/*",
+    "http://localhost:3000/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost/*",
+        "http://localhost:3000/*",
+        "https://*.linkpitch.co.kr/*"
+      ],
+      "js": ["auth-sync.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
